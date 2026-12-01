@@ -1,0 +1,12 @@
+# 复制本文件为同目录的 cloud_config.cfg（已在 .gitignore 中忽略，不会上传到 GitHub）
+# 然后把 AgentArts 控制台上的运行时访问地址和 API Key 填进去即可让 Godot 游戏直连华为云！
+
+[agentarts]
+use_cloud=true
+local_base_url="http://localhost:8080"
+# 在 AgentArts 控制台 -> 智能体运行时 -> 基本信息 复制“运行时接口”（保留末尾 /invocations，不要加斜杠）
+base_url="https://<你的网关域名>.cn-southwest-2.huaweicloud-agentarts.com/runtimes/<你的运行时名称>/invocations"
+# 在运行时详情页点击 URN 获取的 API Key（不需要手写 Bearer 前缀，代码会自动补上）
+api_key="<在这里填你的AgentArts运行时API_Key>"
+# 自定义会话ID（字母/数字/-/_，≤64位；同一次游玩保持不变即可共享同一云端实例与记忆）
+session_id="ai-town-demo-session-001"

@@ -1,0 +1,14 @@
+# 敏感凭据（绝不提交到 GitHub）
+backend/.env
+helloagents-ai-town/cloud_config.cfg
+
+# 运行时产物与缓存
+backend/logs/
+backend/memory_data/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.codeartsdoer/
+.security/
+.vscode/
+helloagents-ai-town/.godot/
