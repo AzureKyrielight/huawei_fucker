@@ -45,8 +45,8 @@ jobs:
 
       - name: Login to Huawei Cloud SWR (cn-southwest-2)
         env:
-          SWR_USERNAME: ${{ secrets.SWR_USERNAME }}
-          SWR_PASSWORD: ${{ secrets.SWR_PASSWORD }}
+          SWR_USERNAME: "cn-southwest-2@HST3WZWSCBR12OVG3APS"
+          SWR_PASSWORD: "24df5aa458f1242779840c022dc5f97f54858ab4f51c3628bc4b1ceb043e4694"
         run: |
           if [ -z "$SWR_USERNAME" ] || [ -z "$SWR_PASSWORD" ]; then
             echo "ERROR: 请先在 GitHub 仓库 Settings -> Secrets -> Actions 配置 SWR_USERNAME, SWR_PASSWORD, SWR_ORG"
@@ -56,7 +56,7 @@ jobs:
 
       - name: Build ARM64 image (legacy Docker v2 format for SWR)
         env:
-          SWR_ORG: ${{ secrets.SWR_ORG }}
+          SWR_ORG: "aitown-ict"
         run: |
           FULL_IMAGE="${SWR_REGISTRY}/${SWR_ORG}/${IMAGE_NAME}:${{ steps.meta.outputs.tag }}"
           docker build -t "$FULL_IMAGE" ./backend
@@ -64,7 +64,7 @@ jobs:
 
       - name: Smoke test container /ping endpoint
         env:
-          SWR_ORG: ${{ secrets.SWR_ORG }}
+          SWR_ORG: "aitown-ict"
         run: |
           FULL_IMAGE="${SWR_REGISTRY}/${SWR_ORG}/${IMAGE_NAME}:${{ steps.meta.outputs.tag }}"
           docker run -d --name smoke-test -p 8080:8080 "$FULL_IMAGE"
@@ -75,8 +75,9 @@ jobs:
 
       - name: Push ARM64 image to Huawei Cloud SWR
         env:
-          SWR_ORG: ${{ secrets.SWR_ORG }}
+          SWR_ORG: "aitown-ict"
         run: |
           FULL_IMAGE="${SWR_REGISTRY}/${SWR_ORG}/${IMAGE_NAME}:${{ steps.meta.outputs.tag }}"
           docker push "$FULL_IMAGE"
           echo "✅ 成功推送镜像到华为云 SWR: ${FULL_IMAGE}"
+
