@@ -14,3 +14,4 @@ httpx>=0.25.0
 
 # HelloAgents框架
 hello-agents>=0.2.4,<=0.2.9
+huggingface-hub>=0.20.0,<1.0.0
